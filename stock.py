@@ -60,10 +60,10 @@ class Lot(metaclass=PoolMeta):
             config = Configuration(1)
             margin_days = config.stock_lot_margin_days or 1
 
-        warehouses = Location.search([
-                ('type', '=', 'warehouse'),
+        locations = Location.search([
+                ('type', '=', 'storage'),
                 ])
-        location_ids = [w.storage_location.id for w in warehouses]
+        location_ids = [l.id for l in locations]
         stock_end_date = Date.today() - relativedelta.relativedelta(
             days=margin_days)
 
@@ -86,7 +86,7 @@ class Lot(metaclass=PoolMeta):
             domain.insert(0, ('id', 'in', [l.id for l in lots]))
 
         with Transaction().set_context(locations=location_ids,
-                stock_date_end=stock_end_date):
+                with_childs=False, stock_date_end=stock_end_date):
             lots = cls.search(domain)
         logging.getLogger(cls.__name__).info("Deactivating %s lots", len(lots))
         if lots:
