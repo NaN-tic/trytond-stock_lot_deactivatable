@@ -21,3 +21,19 @@ msgstr "Desactiva lots sense estoc"
 msgctxt "view:stock.configuration:"
 msgid "Lot Deactivation"
 msgstr "Desactivació de lots"
+
+msgctxt "field:stock.configuration.lot_deactivatable,stock_lot_margin_days:"
+msgid "Lot Margin Days"
+msgstr "Dies de marge de lots"
+
+msgctxt "help:stock.configuration.lot_deactivatable,stock_lot_margin_days:"
+msgid "Days without stock before a lot can be deactivated."
+msgstr "Dies sense estoc abans que un lot es pugui desactivar."
+
+msgctxt "model:stock.configuration.lot_deactivatable,string:"
+msgid "Stock Configuration Lot Deactivatable"
+msgstr "Configuració de desactivació de lots"
+
+msgctxt "selection:ir.cron,method:"
+msgid "Deactivate Lots without Stock"
+msgstr "Desactiva els lots sense estoc"
